@@ -33,15 +33,15 @@ const updateExchangeRate = async () => {
     amount.value = "1";
   }
 
-  // console.log(fromCurr.value, toCurr.value);
-  const URL = `${Base_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`;
+  const URL = `${Base_URL}/${fromCurr.value.toLowerCase()}.json`;
   let response = await fetch(URL);
   let data = await response.json();
-  let rate = data[toCurr.value.toLowerCase()];
+  console.log(data);
+  let rate = data[fromCurr.value.toLowerCase()];
+  console.log(rate);
 
-  let finalAmount = amtVal * rate;
-  msg.innerText = `Converted Amount: ${finalAmount.toFixed(2)} ${toCurr.value}`;
-  msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
+  let finalAmount = amtVal * rate[toCurr.value.toLowerCase()];
+  msg.innerText = `${amtVal} ${fromCurr.value} = ${finalAmount.toFixed(2)} ${toCurr.value}`;
 };
 
 const updateFlag = (element) => {
